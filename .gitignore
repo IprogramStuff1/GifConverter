@@ -1,0 +1,10 @@
+# Local virtual environments (including .venv)
+*.venv
+
+# Local testing
+test.py
+
+# Python and macOS generated files
+__pycache__/
+*.pyc
+.DS_Store

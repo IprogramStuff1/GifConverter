@@ -1,0 +1,79 @@
+GIF Converter | User guide for macOS
+====================================
+
+Make a GIF for Discord
+----------------------
+1. Open the GifConverter folder in VS Code. Choose Terminal > New Terminal.
+
+2. Paste this command into the terminal and press Return.
+
+       .venv/bin/python converter.py
+
+3. Select one video or image and click Open. Click Cancel to quit.
+
+4. Wait for the terminal to show "Saved" followed by the GIF's location.
+   The converter saves the GIF in the same folder as the original file.
+   For example, Beach.mov becomes Beach.gif. If Beach.gif already exists,
+   the new file is named Beach (1).gif. The original stays unchanged.
+
+5. In Finder, drag the new GIF into your Discord chat and send it.
+
+Run the command again for each file you want to convert.
+
+
+Files you can use
+-----------------
+Videos      MOV, MP4 and M4V
+Images      Common formats include PNG, JPG, JPEG, WebP, BMP and TIFF.
+Animations  Animated GIF, WebP and PNG (APNG)
+
+Videos and animations become looping GIFs without sound. A still photo
+produces a single-frame GIF. For an iPhone photo in HEIC format, open it
+in Preview and choose File > Export to save a JPEG or PNG copy first.
+
+
+Adjust the file size
+--------------------
+The default limit is 10 MB. If the GIF is too large, the converter retries
+at a smaller resolution. For videos, it also lowers the frame rate. Let it
+finish even if you see several retry messages.
+
+To set a 5 MB limit and open the file picker, run this command.
+
+    .venv/bin/python converter.py --max-mb 5
+
+If the GIF looks blurry or choppy, try a shorter clip. You can also raise
+the limit if your Discord upload allowance permits it.
+
+
+Skip the file picker
+--------------------
+Supply the file path directly. Keep the quotes around paths with spaces.
+
+    .venv/bin/python converter.py "$HOME/Downloads/Beach Trip.mov"
+
+You can also type the command through converter.py, add a space, drag the
+file from Finder into the terminal to insert its path, then press Return.
+
+
+Setup and troubleshooting
+-------------------------
+This project already has a Python environment on the original Mac. On a
+new Mac with Python 3 installed, open the project folder in VS Code and
+run these commands once in the terminal, one line at a time.
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+
+"No such file or directory" or "can't open file"
+    Check that the terminal is in the folder containing converter.py and
+    requirements.txt. If .venv is missing, run the setup commands above.
+
+"Could not fit the GIF"
+    Trim the video before converting it or increase the --max-mb value.
+
+"Cannot identify image file"
+    Check the file type. Export the image as PNG or JPEG, or convert the
+    video to MOV or MP4. Changing the filename alone won't convert it.
+
+For a list of command options, run .venv/bin/python converter.py --help
